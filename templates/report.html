@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer reviews to actions (demo, fictional data)</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+<main class="report">
+
+<!-- 1. run: what the command did -->
+<section class="sec" id="run">
+  <p class="kicker">1 / 4 Run</p>
+  <h1>One command turns every review into an owner, a deadline and prepared actions</h1>
+  <p class="lead">The reviews are read from online channels and store QR codes, analysed by one model call, routed by rules and turned into tasks, messages and drafts. Every integration is simulated as a file; nothing is sent. Fictional data.</p>
+  <ul class="meta">
+    <li>Model <b>{{run_model}}</b></li>
+    <li>Analysis <b>{{run_source}}</b></li>
+    <li>Validation <b>{{run_problems}}</b></li>
+  </ul>
+  <ol class="flow">
+{{flow}}
+  </ol>
+  <pre class="term">{{terminal}}</pre>
+</section>
+
+<!-- 2. overview: one row per review -->
+<section class="sec" id="overview">
+  <p class="kicker">2 / 4 Overview</p>
+  <h1>{{overview_title}}</h1>
+  <p class="lead">Sorted by urgency. Left: what the customer wrote (Czech). Right: the model's analysis and what the rules made of it. The last column shows every fallback, rejected model value and config warning.</p>
+  <ul class="meta">
+    <li>negative <b>{{m_neg}}</b></li>
+    <li>neutral <b>{{m_neu}}</b></li>
+    <li>positive <b>{{m_pos}}</b></li>
+    <li>Unsorted <b>{{unsorted}}</b></li>
+  </ul>
+  <div class="card table-wrap">
+  <table class="rv">
+    <thead>
+      <tr><th>ID</th><th>Source</th><th>Rating</th><th>Excerpt</th><th>Sentiment</th><th>Category</th><th>Urgency</th><th>Owner</th><th>Actions</th><th>Flags</th></tr>
+    </thead>
+    <tbody>
+{{rows}}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 3. detail: one case from review to actions -->
+<section class="sec" id="detail">
+  <p class="kicker">3 / 4 One case</p>
+  <h1><span class="d-id">{{d_id}}</span> {{d_title}}</h1>
+  <p class="lead">How one review goes through the whole flow; below are {{d_count}}.</p>
+  <div class="two">
+    <article class="card">
+      <h2>Review</h2>
+      <p><small>{{d_source}}</small></p>
+      <blockquote lang="cs">{{d_quote}}</blockquote>
+      <p><small>{{d_author}}</small></p>
+    </article>
+    <article class="card">
+      <h2>Analysis and routing</h2>
+      <p>{{d_summary}}</p>
+      <dl class="kv">
+{{d_facts}}
+      </dl>
+    </article>
+  </div>
+  <div class="sims">
+{{d_sims}}
+  </div>
+</section>
+
+<!-- 4. management: numbers from code, findings from the model -->
+<section class="sec" id="management">
+  <p class="kicker">4 / 4 Management summary</p>
+  <h1>{{v_title}}</h1>
+  <p class="lead">{{v_lead}}</p>
+  <div class="kpis">
+{{kpis}}
+  </div>
+  <div class="two">
+    <article class="card">
+      <h2>Reviews by category</h2>
+      <ol class="bars" style="--max:{{bars_max}}">
+{{bars}}
+      </ol>
+    </article>
+    <article class="card">
+      <h2>Recurring problems</h2>
+      <ol>
+{{reps}}
+      </ol>
+      <h2>Urgent cases</h2>
+      <ol>
+{{urgs}}
+      </ol>
+    </article>
+    <article class="card">
+      <h2>{{notes_title}}</h2>
+      <ol>
+{{notes}}
+      </ol>
+    </article>
+    <article class="card">
+      <h2>{{recs_title}}</h2>
+      <ol>
+{{recs}}
+      </ol>
+    </article>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

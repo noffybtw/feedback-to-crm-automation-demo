@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 2345,
+  "stop_reason": "end_turn",
+  "session_id": "cccccccc-dddd-4eee-8fff-aaaaaaaaaaa1",
+  "total_cost_usd": 0.0123,
+  "usage": {
+    "input_tokens": 11,
+    "cache_creation_input_tokens": 321,
+    "cache_read_input_tokens": 4321,
+    "output_tokens": 5,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 321,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "made-up-geo",
+    "iterations": [
+      {
+        "input_tokens": 11,
+        "output_tokens": 5,
+        "cache_read_input_tokens": 4321,
+        "cache_creation_input_tokens": 321,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 321
+        },
+        "type": "made-up-iteration"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 11,
+      "outputTokens": 5,
+      "cacheReadInputTokens": 4321,
+      "cacheCreationInputTokens": 321,
+      "webSearchRequests": 0,
+      "costUSD": 0.0123,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 321,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "made-up",
+      "costBasis": "made"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "made-up-reason",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"ok\": true}",
+  "ttft_ms": 812,
+  "type": "result",
+  "duration_ms": 2468,
+  "uuid": "cccccccc-dddd-4eee-8fff-aaaaaaaaaaa2",
+  "ttft_stream_ms": 820,
+  "time_to_request_ms": 41,
+  "first_content_frame_ms": 833,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

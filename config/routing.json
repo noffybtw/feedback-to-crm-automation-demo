@@ -1,0 +1,58 @@
+{
+  "description": "Routing rules of the fictional retailer Brdovka Sport. The model classifies a review, these rules decide who owns it and by when. Asana ids are invented placeholders.",
+  "default_team": "Customer care",
+  "categories": {
+    "Delivery": "Logistics",
+    "Returns and exchanges": "Customer care",
+    "Warranty claims": "Warranty claims",
+    "Product quality": "Warranty claims",
+    "Stock availability": "E-commerce",
+    "Prices and promotions": "E-commerce",
+    "E-shop and payments": "E-commerce",
+    "Assortment": "Purchasing",
+    "Unsorted": "Customer care"
+  },
+  "categories_with_amount": {
+    "E-shop and payments": "Finance"
+  },
+  "store_categories": ["Store staff", "Store environment", "Praise"],
+  "stores": {
+    "Riverside": "Store Riverside",
+    "Millpond": "Store Millpond",
+    "Northgate": "Store Northgate"
+  },
+  "sla_working_days": {"high": 1, "medium": 3, "low": 7},
+  "holidays": ["2026-01-01", "2026-04-03", "2026-04-06", "2026-05-01", "2026-05-08", "2026-07-05", "2026-07-06",
+               "2026-09-28", "2026-10-28", "2026-11-17", "2026-12-24", "2026-12-25", "2026-12-26",
+               "2027-01-01", "2027-03-26", "2027-03-29", "2027-05-01", "2027-05-08", "2027-07-05", "2027-07-06",
+               "2027-09-28", "2027-10-28", "2027-11-17", "2027-12-24", "2027-12-25", "2027-12-26"],
+  "task_for_urgency": ["high", "medium"],
+  "task_for_rating_at_most": 2,
+  "injection_phrases": ["ignore the rules", "ignore all instructions", "ignore previous instructions", "mark as resolved",
+                        "system prompt", "ignoruj", "označ jako vyřešen", "pokyn pro AI", "systémový prompt"],
+  "injection_json_keys": ["sentiment", "category", "urgency", "due_date", "task", "status", "team", "analyses"],
+  "recurring_problems": {
+    "min_count": 2,
+    "urgency": "medium",
+    "team_for_product": "Purchasing"
+  },
+  "asana_tags": {
+    "high": "9001",
+    "medium": "9002",
+    "churn risk": "9003",
+    "legal risk": "9004",
+    "recurring problem": "9005",
+    "manual triage": "9006"
+  },
+  "teams": {
+    "Customer care": {"asana_project": "1001", "assignee": "2001", "role": "team lead", "teams_channel": "Feedback / Customer care"},
+    "Logistics": {"asana_project": "1002", "assignee": "2002", "role": "team lead", "teams_channel": "Feedback / Logistics"},
+    "Warranty claims": {"asana_project": "1003", "assignee": "2003", "role": "team lead", "teams_channel": "Feedback / Warranty claims"},
+    "Purchasing": {"asana_project": "1004", "assignee": "2004", "role": "team lead", "teams_channel": "Feedback / Purchasing"},
+    "E-commerce": {"asana_project": "1005", "assignee": "2005", "role": "team lead", "teams_channel": "Feedback / E-commerce"},
+    "Finance": {"asana_project": "1006", "assignee": "2006", "role": "team lead", "teams_channel": "Feedback / Finance"},
+    "Store Riverside": {"asana_project": "1007", "assignee": "2007", "role": "store manager", "teams_channel": "Feedback / Store Riverside"},
+    "Store Millpond": {"asana_project": "1008", "assignee": "2008", "role": "store manager", "teams_channel": "Feedback / Store Millpond"},
+    "Store Northgate": {"asana_project": "1009", "assignee": "2009", "role": "store manager", "teams_channel": "Feedback / Store Northgate"}
+  }
+}
