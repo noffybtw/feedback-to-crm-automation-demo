@@ -17,6 +17,7 @@ Every number in README.md comes from a row below. Raw output of each run is in r
 | R12 | mean duration per run (analysis + summary) | 80506 | ms | `python -m feedback_crm live-report --out results/live --calls results/live/calls.jsonl` | 2026-12-17 | E2 | f58fe25 | results/live/live-summary.json |
 | R13 | total cost of the 5 runs | 0.72544 | USD, API-equivalent figure reported by the CLI; not money paid | `python -m feedback_crm live-report --out results/live --calls results/live/calls.jsonl` | 2026-12-17 | E2 | f58fe25 | results/live/live-summary.json |
 | R14 | counted live calls used (cap 12; retries: 0) | 10 | calls | `python -m feedback_crm live --runs 5 --model claude-sonnet-5-5 --budget 12` and the report command of docs/LIVE.md | 2026-12-17 | E2 | f58fe25 | results/live/calls.jsonl |
+| R15 | tests passed on the live-import commit (fresh clone, no network, fake provider only; includes the 5 tests of the live results) | 215 | tests | `pytest -p no:cacheprovider` | 2026-12-17 | E1 | e6b0d5e | results/20261217-tests-live/pytest.txt |
 
 The demo rows come from the scripted fake provider (data/fake-analysis.json), not from a model. The same run's report.html was byte-equal to docs/example-report.html (a test pins that file).
 
@@ -31,3 +32,5 @@ Calls that failed or were retried count toward the cap.
 The live rows (R5 to R14) come from one live batch, results/live; their values are computed from results/live/live-summary.json and results/live/calls.jsonl (the mean cost and the mean duration are the mean over the five per-run values in that file), and the raw records are next to them. Cost is the API-equivalent figure the CLI reports for a run under a subscription, not money paid. In results/live/run-1.json, run-2.json and envelopes.jsonl two cost values with float noise (the analysis call of run 1 and of run 2, about 0.1157551 and 0.1164873 USD, 19 characters each) were written with six decimals (0.115755 and 0.116487) because a digit run that long matches the privacy gate's phone-number check; the summary files are unchanged by it (a test regenerates them from the committed rows).
 
 In results/live/envelopes.jsonl the field `key` (the SHA-256 of model and prompt) was renamed `prompt_hash` after the run, in the file and in the code, because a secret scanner reads a field named `key` with a 64-hex value as an API key; the values did not change and no row value above depends on that field.
+
+R15 ran in a scratch dir on a fresh `--no-local` clone of e6b0d5e with the `[dev]` install from the local wheel directory (the same eight wheels as R1); the live rows R5 to R14 name f58fe25, the commit that ran, and R15 names the commit that added their raw files and tests.
