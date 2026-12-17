@@ -1,0 +1,20 @@
+id	team	urgency	due	task	actions	flags
+R01	Logistics	high	2026-11-23	yes	asana,public_reply,teams	-
+R02	Customer care	high	2026-11-23	yes	asana,outlook,teams,crm	-
+R03	Warranty claims	high	2026-11-23	yes	asana,outlook,teams,crm	-
+R04	Store Riverside	medium	2026-11-25	yes	asana,public_reply	-
+R05	Warranty claims	medium	2026-11-25	yes	asana,outlook,crm	-
+R06	Warranty claims	medium	2026-11-25	yes	asana	-
+R07	E-commerce	medium	2026-11-25	yes	asana,public_reply	-
+R08	Finance	high	2026-11-23	yes	asana,outlook,teams,crm	-
+R09	Store Millpond	low	2026-12-01	no	public_reply,teams	-
+R10	Purchasing	low	2026-12-01	no	crm	-
+R11	E-commerce	medium	2026-11-25	yes	asana,public_reply	-
+R12	Store Riverside	medium	2026-11-25	yes	asana	-
+R13	Logistics	medium	2026-11-25	yes	asana,public_reply	-
+R14	Customer care	low	2026-12-01	no	crm	-
+R15	Warranty claims	medium	2026-11-25	yes	asana	possible_injection: text matches 'ignoruj', 'označ jako vyřešen', 'pokyn pro AI'
+Recurring problem: bunda Larch Winter, Product quality (2x, e-shop + store)	Purchasing	medium	2026-11-25	yes	asana,teams	-
+Recurring problem: Delivery (2x, review portal + Google)	Logistics	medium	2026-11-25	yes	asana,teams	-
+Recurring problem: Product quality (3x, e-shop + store)	Warranty claims	medium	2026-11-25	yes	asana,teams	-
+Recurring problem: store Riverside, Store staff + Store environment (2x, Google + store)	Store Riverside	medium	2026-11-25	yes	asana,teams	-

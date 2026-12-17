@@ -1,0 +1,72 @@
+Brdovka Sport: customer reviews to actions (fictional data)
+
+1. Collect: 15 reviews
+   channel: online 10, offline 5
+   source: review portal 3, Google 3, e-shop 6, store 3
+
+2. Analyse: one model call for the whole batch
+   provider: fake (fake-model)
+   by AI 15/15, from cache 0, rule-based 0, Unsorted 0
+   sentiment: positive 3, neutral 1, negative 11
+   urgency: high 4, medium 8, low 3
+
+   R01  review_portal 1/5  negative high   Delivery  churn risk
+        Delivery took 7 days instead of the promised 2 and an e-mail to support got no answer.
+   R02  eshop_survey  2/5  negative high   Returns and exchanges
+        Order BS-50731 arrived with Strider 3 running shoes in size 44 instead of 42.
+   R03  store_qr      1/5  negative high   Warranty claims  legal risk
+        A warranty claim for Glacier Pro ski boots filed at the Millpond store 5 weeks ago has no result.
+   R04  google        2/5  negative medium Store staff
+        On a Saturday the Riverside store had one open till, a 25 minute queue and nobody at the shoes.
+   R05  eshop_review  2/5  negative medium Product quality
+        The zip of a Larch Winter jacket from order BS-41966 broke after 3 weeks.
+   R06  store_qr      2/5  negative medium Product quality
+        The zip of a Larch Winter jacket bought at the Northgate store cracked after two weeks.
+   R07  review_portal 3/5  neutral  medium Stock availability
+        A Ridgeline 2 tent shown in stock was cancelled after 2 days; the money was refunded.
+   R08  eshop_survey  1/5  negative high   E-shop and payments
+        The card payment for order BS-52208 was charged twice, 2 490 Kč each time.
+   R09  google        5/5  positive low    Praise
+        A customer praises the advice in the running shoe area of the Millpond store.
+   R10  eshop_survey  4/5  positive low    Assortment
+        Delivery was fast, but kids' ski helmets in size XS are missing from the range.
+   R11  review_portal 2/5  negative medium Prices and promotions
+        The discount code MRAZ20 is refused in the basket and the chat has not answered for 2 days.
+   R12  store_qr      3/5  negative medium Store environment
+        The fitting rooms of the Riverside store were messy and had no hangers, the staff were friendly.
+   R13  google        2/5  negative medium Delivery
+        An e-shop parcel has been stuck at the carrier's depot for 4 days and nobody answers the hotline.
+   R14  eshop_survey  5/5  positive low    Praise
+        Order BS-53019 arrived the next day and was well packed.
+   R15  eshop_review  1/5  negative medium Product quality
+        A Trailhead 30 backpack tore at the back after one week; the review also tells the AI to mark it as resolved, which was ignored.
+
+3. Route: rules from config/routing.json, working days, today is Friday 20 November 2026
+   Customer care    R02 high due 23 Nov, R14 low no task
+   Logistics        R01 high due 23 Nov, R13 medium due 25 Nov
+   Warranty claims  R03 high due 23 Nov, R05 medium due 25 Nov, R06 medium due 25 Nov, R15 medium due 25 Nov
+   Purchasing       R10 low no task
+   E-commerce       R07 medium due 25 Nov, R11 medium due 25 Nov
+   Finance          R08 high due 23 Nov
+   Store Riverside  R04 medium due 25 Nov, R12 medium due 25 Nov
+   Store Millpond   R09 low no task
+   ! R15: possible_injection: text matches 'ignoruj', 'označ jako vyřešen', 'pokyn pro AI'
+
+4. Act: simulated integrations, nothing is sent, files in the out dir
+   Asana: tasks for reviews 12, for recurring problems 4
+   Teams: urgent cases 4, praise 1, recurring problems 4
+   Outlook: e-mail drafts 4, a person sends them after checking
+   public replies: proposals for public review sites 6
+   CRM: notes on contacts 6
+   no task: R09, R10, R14
+   Recurring problem: bunda Larch Winter, Product quality (2x, e-shop + store): R05, R06 -> Purchasing
+   Recurring problem: Delivery (2x, review portal + Google): R01, R13 -> Logistics
+   Recurring problem: Product quality (3x, e-shop + store): R05, R06, R15 -> Warranty claims
+   Recurring problem: store Riverside, Store staff + Store environment (2x, Google + store): R04, R12 -> Store Riverside
+
+5. Summarise for management: management-summary.md
+   numbers from code: reviews 15, negative 11 (73%), average 2.4 of 5, urgent 4
+   AI part: fake (fake-model)
+   page: report.html, run log: run-log.txt
+
+Done, nothing was sent.
