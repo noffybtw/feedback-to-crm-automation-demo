@@ -44,6 +44,15 @@ review, whether the copies are valid or not, so neither is used), else a valid c
 is written only by `--record` from an answer without any problem), else the rule-based analysis
 (Unsorted, urgency medium, a person sorts it). The origin of every analysis is on the case.
 
+## Routing agreement between runs
+The live report counts the reviews that got the same team (and the same urgency) in every run, and the mean
+agreement over pairs of runs. That measures how repeatable the model's classification is on this data: if five
+runs of the same prompt route a review to the same team, the answer does not depend on sampling noise. It does
+not measure accuracy: a model can give the same wrong category every time, and no human labeled the reviews,
+so there is nothing to count agreement with. A low agreement would show instability; a full agreement, as in the
+one batch here, shows only stability on 15 reviews, one model and five runs. Accuracy needs labels from a person
+and is the next step, not done.
+
 ## Nothing is removed from the out folder
 A second run into the same folder overwrites its own files and reports the files an earlier run wrote
 that this run did not; it never removes them (no delete steps anywhere in the repo).

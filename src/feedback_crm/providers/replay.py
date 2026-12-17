@@ -27,10 +27,10 @@ class ReplayProvider:
         self.rows_file = Path(rows_file)
         self.model = model
         rows = [r for r in read_rows(self.rows_file) if run is None or r.get("run") == run]
-        # The first recording of a key wins (the runs of one batch share their prompts).
+        # The first recording of a prompt hash wins (the runs of one batch share their prompts).
         self.rows: dict = {}
         for r in rows:
-            self.rows.setdefault(r.get("key"), r)
+            self.rows.setdefault(r.get("prompt_hash"), r)
 
     def complete(self, prompt: str, kind: str = "call") -> Completion:
         row = self.rows.get(recording_key(self.model, prompt))

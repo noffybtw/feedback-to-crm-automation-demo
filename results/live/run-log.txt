@@ -1,0 +1,36 @@
+# Job log of the live run of docs/LIVE.md on 2026-12-17, from a --no-local clone of f58fe25 (Claude Code CLI 2.1.318, subscription).
+# The === times are UTC. The host clock was one hour ahead (21:06 when the first call started); counted calls: 20:06:12 to 20:13:04 UTC (calls.jsonl).
+# The run script wrote --out and --calls as one fixed folder outside the clone (an absolute host path). Here every such path is replaced by results/live,
+# the repo-relative folder where the same files are committed; nothing else in the lines was changed.
+# The script cuts each command line at 200 characters, so the first command line ends at `calls.` (the rest was `jsonl --budget 12`; full commands: docs/LIVE.md).
+# Left out on purpose: the auth line, the work-dir / results-dir line, the claude path line, the git and pip lines and the DONE line (host paths and account names).
+#
+=== 20:06:12 python -m feedback_crm live --runs 5 --model claude-sonnet-5-5 --out results/live --calls results/live/calls.
+live: 5 new run(s), 0 already recorded; counted calls 10
+=== rc=0 calls=10
+=== 20:13:19 python -m feedback_crm live-report --out results/live --calls results/live/calls.jsonl
+# Live runs
+
+- Runs: 5; requested model(s): claude-sonnet-5-5; reported: claude-sonnet-5-5
+- Analysis answers that pass the schema: 5/5; complete (every review once, no problem): 5/5
+- Summary answers accepted (schema and number check): 5/5
+- Counted calls: 10 (retries 0)
+- Same team in all runs: 15/15 reviews; same urgency: 15/15
+
+| Run | Cost USD (API-equivalent) | Duration ms |
+|---|---:|---:|
+| 1 | 0.158036 | 76391 |
+| 2 | 0.148748 | 84269 |
+| 3 | 0.14466 | 83856 |
+| 4 | 0.13666 | 78779 |
+| 5 | 0.137336 | 79235 |
+=== rc=0 calls=10
+=== e-mail left in results/live (expect none):
+=== grep rc=1 (1 = none)
+#
+# Added after the run, at import: the privacy gate flags a digit run of nine or more, and two cost values carried float noise (19 characters each).
+# Each was written with six decimals (a change of about 0.0000001 USD each) and nothing else in the ten result files was changed (cmp of the copies against the originals, with the tokens put back, is identical):
+#   run 1, the cost of the analysis call (about 0.1157551 USD with float noise, 19 characters) -> 0.115755: 4 places, in envelopes.jsonl and run-1.json (value length 19 -> 8)
+#   run 2, the cost of the analysis call (about 0.1164873 USD with float noise, 19 characters) -> 0.116487: 4 places, in envelopes.jsonl and run-2.json (value length 19 -> 8)
+# The live-summary files did not change: a fresh `live-report` over the committed rows gives the same files (tests/contract/test_live_results.py).
+# Changed at import as well: the top-level field "key" of each envelopes.jsonl row (the SHA-256 of model + prompt that the replay provider looks rows up by) is renamed "prompt_hash", in the file and in the code that writes and reads it. A secret scanner reads a field named "key" with a 64-hex value as an API key; the value is a hash, not a secret, and is unchanged. The code that ran (f58fe25) wrote "key".

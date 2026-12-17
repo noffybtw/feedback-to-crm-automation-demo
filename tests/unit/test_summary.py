@@ -97,7 +97,7 @@ def test_a_recorded_summary_replays_only_for_the_same_numbers(numbers, tmp_path)
         {
             "run": 1,
             "kind": "summary",
-            "key": recording_key("claude-sonnet-5-5", prompt),
+            "prompt_hash": recording_key("claude-sonnet-5-5", prompt),
             "envelope": env,
         },
     )

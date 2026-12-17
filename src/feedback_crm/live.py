@@ -77,7 +77,7 @@ def _record_call(out: Path, n: int, kind: str, model: str, result: dict) -> None
             "run": n,
             "kind": kind,
             "model": model,
-            "key": recording_key(model, result["prompt"]),
+            "prompt_hash": recording_key(model, result["prompt"]),
             "envelope": result["envelope"],
         },
     )

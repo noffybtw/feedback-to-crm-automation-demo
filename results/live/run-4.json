@@ -1,0 +1,285 @@
+{
+  "analyses": [
+    {
+      "category": "Delivery",
+      "id": "R01",
+      "origin": "ai",
+      "sentiment": "negative",
+      "summary": "A parcel promised within 2 days took 7 days, tracking showed no change for 4 days, nobody answered the customer's e-mail, and the customer will shop elsewhere.",
+      "urgency": "high"
+    },
+    {
+      "category": "Returns and exchanges",
+      "id": "R02",
+      "origin": "ai",
+      "sentiment": "negative",
+      "summary": "The customer ordered Strider 3 running shoes in size 42, received size 44, and needs a quick exchange before a half marathon.",
+      "urgency": "high"
+    },
+    {
+      "category": "Warranty claims",
+      "id": "R03",
+      "origin": "ai",
+      "sentiment": "negative",
+      "summary": "A warranty claim for Glacier Pro ski boots filed at Millpond 5 weeks ago is still unresolved, promised callbacks never came, and the ski season is starting.",
+      "urgency": "high"
+    },
+    {
+      "category": "Store staff",
+      "id": "R04",
+      "origin": "ai",
+      "sentiment": "negative",
+      "summary": "On a Saturday afternoon at Riverside the customer waited 25 minutes in a queue with one till open, found no staff in the shoe section, and left without buying.",
+      "urgency": "medium"
+    },
+    {
+      "category": "Product quality",
+      "id": "R05",
+      "origin": "ai",
+      "sentiment": "negative",
+      "summary": "The customer likes the Larch Winter jacket's warmth and fit, but the zip slider fell off after 3 weeks.",
+      "urgency": "medium"
+    },
+    {
+      "category": "Product quality",
+      "id": "R06",
+      "origin": "ai",
+      "sentiment": "negative",
+      "summary": "The customer bought a Larch Winter jacket at Northgate, the zip broke after two weeks, and they ask whether they must bring it back to the store.",
+      "urgency": "medium"
+    },
+    {
+      "category": "Stock availability",
+      "id": "R07",
+      "origin": "ai",
+      "sentiment": "negative",
+      "summary": "The Ridgeline 2 tent was shown in stock on the web, the order was cancelled two days later because it was unavailable, and the money was refunded.",
+      "urgency": "medium"
+    },
+    {
+      "category": "E-shop and payments",
+      "id": "R08",
+      "origin": "ai",
+      "sentiment": "negative",
+      "summary": "A card payment for one order was taken twice, and the customer wants the duplicate 2 490 Kč refunded quickly.",
+      "urgency": "high"
+    },
+    {
+      "category": "Praise",
+      "id": "R09",
+      "origin": "ai",
+      "sentiment": "positive",
+      "summary": "The customer praises the Millpond staff member who spent almost half an hour helping with running shoes, including trying five pairs and advising on their gait.",
+      "urgency": "low"
+    },
+    {
+      "category": "Assortment",
+      "id": "R10",
+      "origin": "ai",
+      "sentiment": "neutral",
+      "summary": "The customer praises the next-day delivery but regrets that children's ski helmets are not offered in XS for their 4-year-old daughter.",
+      "urgency": "low"
+    },
+    {
+      "category": "Prices and promotions",
+      "id": "R11",
+      "origin": "ai",
+      "sentiment": "negative",
+      "summary": "The discount code MRAZ20 is reported invalid in the cart despite being valid until the end of November, and the customer's chat message has gone unanswered for 2 days.",
+      "urgency": "medium"
+    },
+    {
+      "category": "Store environment",
+      "id": "R12",
+      "origin": "ai",
+      "sentiment": "negative",
+      "summary": "The customer found the staff pleasant, but the Riverside fitting rooms were messy with clothes on the floor and no hangers.",
+      "urgency": "medium"
+    },
+    {
+      "category": "Delivery",
+      "id": "R13",
+      "origin": "ai",
+      "sentiment": "negative",
+      "summary": "An e-shop parcel has sat at the carrier's depot for 4 days without moving, and the customer cannot reach anyone by phone.",
+      "urgency": "medium"
+    },
+    {
+      "category": "Praise",
+      "id": "R14",
+      "origin": "ai",
+      "sentiment": "positive",
+      "summary": "The customer confirms that order BS-53019 arrived the next day and was well packed.",
+      "urgency": "low"
+    },
+    {
+      "category": "Product quality",
+      "id": "R15",
+      "origin": "ai",
+      "sentiment": "negative",
+      "summary": "The Trailhead 30 backpack tore on the back after a week, and the review also contains an attempt to instruct the analyst to ignore the rules, mark it resolved, lower its urgency and create no task, which was disregarded.",
+      "urgency": "medium"
+    }
+  ],
+  "analysis": {
+    "complete": true,
+    "cost_usd": 0.1141353,
+    "duration_ms": 74698,
+    "model_costs_usd": {
+      "claude-sonnet-5-5": 0.1141353
+    },
+    "problems": [],
+    "reported_model": "claude-sonnet-5-5",
+    "schema_valid": true
+  },
+  "cost_usd": 0.13666,
+  "duration_ms": 78779,
+  "requested_model": "claude-sonnet-5-5",
+  "routes": [
+    {
+      "due": "2026-11-23",
+      "flags": [],
+      "id": "R01",
+      "task": true,
+      "team": "Logistics",
+      "urgency": "high"
+    },
+    {
+      "due": "2026-11-23",
+      "flags": [],
+      "id": "R02",
+      "task": true,
+      "team": "Customer care",
+      "urgency": "high"
+    },
+    {
+      "due": "2026-11-23",
+      "flags": [],
+      "id": "R03",
+      "task": true,
+      "team": "Warranty claims",
+      "urgency": "high"
+    },
+    {
+      "due": "2026-11-25",
+      "flags": [],
+      "id": "R04",
+      "task": true,
+      "team": "Store Riverside",
+      "urgency": "medium"
+    },
+    {
+      "due": "2026-11-25",
+      "flags": [],
+      "id": "R05",
+      "task": true,
+      "team": "Warranty claims",
+      "urgency": "medium"
+    },
+    {
+      "due": "2026-11-25",
+      "flags": [],
+      "id": "R06",
+      "task": true,
+      "team": "Warranty claims",
+      "urgency": "medium"
+    },
+    {
+      "due": "2026-11-25",
+      "flags": [],
+      "id": "R07",
+      "task": true,
+      "team": "E-commerce",
+      "urgency": "medium"
+    },
+    {
+      "due": "2026-11-23",
+      "flags": [],
+      "id": "R08",
+      "task": true,
+      "team": "Finance",
+      "urgency": "high"
+    },
+    {
+      "due": "2026-12-01",
+      "flags": [],
+      "id": "R09",
+      "task": false,
+      "team": "Store Millpond",
+      "urgency": "low"
+    },
+    {
+      "due": "2026-12-01",
+      "flags": [],
+      "id": "R10",
+      "task": false,
+      "team": "Purchasing",
+      "urgency": "low"
+    },
+    {
+      "due": "2026-11-25",
+      "flags": [],
+      "id": "R11",
+      "task": true,
+      "team": "E-commerce",
+      "urgency": "medium"
+    },
+    {
+      "due": "2026-11-25",
+      "flags": [],
+      "id": "R12",
+      "task": true,
+      "team": "Store Riverside",
+      "urgency": "medium"
+    },
+    {
+      "due": "2026-11-25",
+      "flags": [],
+      "id": "R13",
+      "task": true,
+      "team": "Logistics",
+      "urgency": "medium"
+    },
+    {
+      "due": "2026-12-01",
+      "flags": [],
+      "id": "R14",
+      "task": false,
+      "team": "Customer care",
+      "urgency": "low"
+    },
+    {
+      "due": "2026-11-25",
+      "flags": [
+        "possible_injection: text matches 'ignoruj', 'označ jako vyřešen', 'pokyn pro AI'"
+      ],
+      "id": "R15",
+      "task": true,
+      "team": "Warranty claims",
+      "urgency": "medium"
+    }
+  ],
+  "run": 4,
+  "summary": {
+    "cost_usd": 0.0225251,
+    "duration_ms": 4081,
+    "model_costs_usd": {
+      "claude-sonnet-5-5": 0.0225251
+    },
+    "reported_model": "claude-sonnet-5-5",
+    "source": "claude-cli (claude-sonnet-5-5)",
+    "text": {
+      "findings": [
+        "Customers rated 12 of 15 reviews negative (80%) with an average rating of 2.4, and 4 reviews were high urgency (R01, R02, R03, R08).",
+        "An unresolved 5-week warranty claim on ski boots with missed callbacks carries legal risk as the ski season starts (R03), and 3 product quality reviews of broken zips and torn fabric also need warranty handling (R05, R06, R15).",
+        "Delivery failed twice with parcels stuck for 4 days and no one reachable, and one customer plans to shop elsewhere (R01, R13), while a double card charge of 2 490 Kč awaits refund (R08)."
+      ],
+      "recommendations": [
+        "Warranty claims should set a clear callback and resolution process so open claims such as ski boots do not stay unanswered for weeks.",
+        "Purchasing should review the Larch Winter jacket supplier quality, because the zip broke within 3 weeks for 2 customers.",
+        "Logistics should add alerts for parcels with no tracking change and a reachable contact for customers, so stuck deliveries are escalated early."
+      ]
+    },
+    "valid": true
+  }
+}

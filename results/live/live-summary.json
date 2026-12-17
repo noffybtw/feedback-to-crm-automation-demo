@@ -1,0 +1,54 @@
+{
+  "analysis_complete": 5,
+  "analysis_schema_valid": 5,
+  "cost_usd_total": 0.72544,
+  "counted_calls": 10,
+  "per_run": [
+    {
+      "cost_usd": 0.158036,
+      "duration_ms": 76391,
+      "run": 1
+    },
+    {
+      "cost_usd": 0.148748,
+      "duration_ms": 84269,
+      "run": 2
+    },
+    {
+      "cost_usd": 0.14466,
+      "duration_ms": 83856,
+      "run": 3
+    },
+    {
+      "cost_usd": 0.13666,
+      "duration_ms": 78779,
+      "run": 4
+    },
+    {
+      "cost_usd": 0.137336,
+      "duration_ms": 79235,
+      "run": 5
+    }
+  ],
+  "reported_models": [
+    "claude-sonnet-5-5"
+  ],
+  "requested_models": [
+    "claude-sonnet-5-5"
+  ],
+  "retries": 0,
+  "runs": 5,
+  "summary_valid": 5,
+  "team_agreement": {
+    "differ": {},
+    "pairwise_mean": 1.0,
+    "reviews": 15,
+    "same_in_all_runs": 15
+  },
+  "urgency_agreement": {
+    "differ": {},
+    "pairwise_mean": 1.0,
+    "reviews": 15,
+    "same_in_all_runs": 15
+  }
+}

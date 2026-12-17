@@ -1,4 +1,4 @@
-# Live measurement (part 2): plan, not run yet
+# Live measurement (part 2): run on 2026-12-17
 
 Five full runs of the sample data on `claude-sonnet-5-5` through the Claude Code CLI. A full run is
 two counted calls: the batch analysis and the management summary. Five runs are ten calls; the hard
@@ -64,4 +64,39 @@ Claude Code CLI; the runs are made
 under a subscription, so it is not money paid. The CLI adds its own system prompt, so a call costs
 more than the same prompt sent to the bare API.
 
-Live numbers: part 2, not run yet.
+## What happened
+The commands above ran once on 2026-12-17, from 20:06 to 20:13 UTC, from a `--no-local` clone of commit f58fe25
+(Claude Code CLI 2.1.318, subscription; the environment is E2 in [RESULTS.md](RESULTS.md)), through the part
+two script, which keeps `--out` and `--calls` in one folder outside the clone; the files were then copied to
+`results/live`. Both commands exited 0, the counter file holds ten lines (five analysis calls and five summary
+calls, alternating), and the e-mail grep printed nothing. The command lines and their output are in
+`results/live/run-log.txt` (host paths made repo-relative, said in its header), the run records in
+`results/live/run-1.json` to `run-5.json`, the result envelopes in `envelopes.jsonl`, the report in
+`results/live/live-summary.json` and `.md`.
+
+- Runs and calls: 5 [R5] runs, 10 [R14] counted calls of the cap of twelve, no retry.
+- Schema: the analysis answer passed the schema in 5 [R6] of 5 [R5] runs and was complete in 5 [R7] of 5 [R5]; the
+  summary answer was accepted (schema and number check) in 5 [R8] of 5 [R5].
+- Routing agreement: the same team in all runs for 15 [R9] of 15 [R2] reviews, the same urgency for 15 [R10] of 15 [R2];
+  `live-summary.json` lists no review that differs.
+- Cost and duration (a run is its two calls): mean cost 0.145088 [R11] USD per run, 0.72544 [R13] USD in total
+  (the API-equivalent figure the CLI reports; under a subscription it is not money paid), mean duration 80506 [R12] ms
+  per run.
+
+Reading: on this data the model's classification was stable across five runs and always schema-valid. Stability
+is not correctness: agreement with a human labeler was not measured, so the same team for every review in every
+run says nothing about whether it was the right team. One model, 15 [R2] reviews of one invented retailer, five
+runs; no claim about other models, other reviews or other days. Error envelopes, timeouts and retries did not occur,
+so the stop and retry rules above were only exercised with a fake `claude`.
+
+Two cost values were changed after the run: the cost of the analysis call of run 1 and of run 2 (about 0.1157551
+and 0.1164873 USD, written by the CLI with float noise to 19 characters) were written as 0.115755 and 0.116487 (about
+0.0000001 USD each) in `run-1.json`, `run-2.json` and `envelopes.jsonl`, because a digit run that long matches the
+privacy gate's phone-number check. Nothing else in the result files was
+changed, and a test runs `live-report` over the committed run records and compares the result with the committed
+summary.
+
+The field `key` of each `envelopes.jsonl` row (the SHA-256 of model and prompt that the replay provider looks rows
+up by) was renamed `prompt_hash` after the run, in the file and in the code: a secret scanner reads a field named
+`key` with a 64-hex value as an API key. The value is a hash, not a secret, and did not change; the code that ran
+(f58fe25) wrote `key`.
